@@ -21,6 +21,8 @@
 Согласно файлу секретную информацию можно хранить в personal.auto.tfvars
 Ключ: result = KOSf105PM1z1kIAX
 ![Fails.png](img/Fails.png) 
+
+
 resource "docker_image" { необходимо поменять на resource "docker_image" "nginx" { так как объявлению ресурса нужны тип и локальное имя.
 
 resource "docker_container" "1nginx" меняем на resource "docker_container" "nginx" так как имя должно начинаться с буквы или подчеркивания
@@ -43,7 +45,12 @@ resource "docker_container" "nginx" {
 
 
 ![PS1.png](img/PS1.png) 
+
+
 Ключ -auto-approve пропускает запрос на подтверждение. Если в плане по ошибке оказалось удаление или пересоздание ресурса, Terraform выполнит его без паузы в течение которой можно было бы заметить данную проблему.
 ![PS2.png](img/PS2.png) 
-![After_destroy.png](img/After_destroy.png) 
+
+
 В исходном docker_image указано keep_locally = true. При уничтожении ресурса Terraform убирает его из state, а провайдер сохраняет образ в локальном хранилище Docker. docker_image: «If true, then the Docker image won't be deleted on destroy operation.»
+![After_destroy.png](img/After_destroy.png) 
+
