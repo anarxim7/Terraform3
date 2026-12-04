@@ -27,7 +27,9 @@ resource "docker_image" { необходимо поменять на resource "d
 
 resource "docker_container" "1nginx" меняем на resource "docker_container" "nginx" так как имя должно начинаться с буквы или подчеркивания
 
+## Исправленный блок Docker
 
+```hcl
 resource "docker_image" "nginx" {
   name         = "nginx:latest"
   keep_locally = true
@@ -35,13 +37,14 @@ resource "docker_image" "nginx" {
 
 resource "docker_container" "nginx" {
   image = docker_image.nginx.image_id
-  name  = "example_${random_password.random_string.result}"
+  name  = "hello_world"
 
   ports {
     internal = 80
     external = 9090
   }
 }
+```
 
 
 ![PS1.png](img/PS1.png) 
