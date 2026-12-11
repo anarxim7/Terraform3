@@ -65,3 +65,6 @@ storage ansible_host=<внешний ip-адрес> fqdn=<полное доме�
 Удалите все созданные ресурсы.
 
 #### Решение 4
+- [hosts.tftpl](Files/hosts.tftpl)
+- [ansible.tf](Files/ansible.tf)
+![4.png](img/4.png) 
