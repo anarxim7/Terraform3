@@ -37,6 +37,9 @@ type = list(object({ vm_name=string, cpu=number, ram=number, disk_volume=number 
 #### Решение 3
 
 - [disk-vm.tf](Files/disk_vm.tf)
+
+
+
 ![3.png](img/3.png) 
 
 ## Задание 4
@@ -67,4 +70,7 @@ storage ansible_host=<внешний ip-адрес> fqdn=<полное доме�
 #### Решение 4
 - [hosts.tftpl](Files/hosts.tftpl)
 - [ansible.tf](Files/ansible.tf)
+
+
+
 ![4.png](img/4.png) 
