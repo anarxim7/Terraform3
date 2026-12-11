@@ -1,0 +1,7 @@
+%{ for group in ["webservers", "databases", "storage"] ~}
+[${group}]
+%{ for vm in groups[group] ~}
+${vm.name} ansible_host=${coalesce(vm.network_interface[0].nat_ip_address, "MISSING_PUBLIC_IP")} fqdn=${vm.fqdn}
+%{ endfor ~}
+
+%{ endfor ~}
